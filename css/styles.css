@@ -1,0 +1,72 @@
+:root {
+  --bg: #0b0b0f;
+  --card: #16161f;
+  --card-hover: #1e1e2a;
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --border: #272736;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+/* CABECERA */
+.header {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  padding: 1rem 2rem; background: var(--card); border-bottom: 1px solid var(--border);
+}
+.logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
+.logo span { color: var(--accent); }
+
+.date-selector { display: flex; align-items: center; gap: 0.5rem; }
+select, input[type="range"] {
+  background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem; border-radius: 8px; font-size: 0.95rem;
+}
+
+/* LAYOUT PRINCIPAL */
+.container {
+  display: grid; grid-template-columns: 280px 1fr; gap: 2rem;
+  max-width: 1200px; margin: 2rem auto; padding: 0 1rem;
+}
+
+/* PANEL DE FILTROS */
+.filtros {
+  background: var(--card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 0.85rem; height: fit-content;
+}
+.filtros h2 { font-size: 1.2rem; margin-bottom: 0.25rem; }
+.filtros label { font-size: 0.85rem; color: var(--muted); }
+
+.btn-secundario {
+  margin-top: 0.5rem; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--accent);
+  background: transparent; color: var(--text); font-weight: 600; cursor: pointer; transition: 0.2s;
+}
+.btn-secundario:hover { background: var(--accent); }
+
+/* GRID DE DISCOTECAS */
+.resultados-header { margin-bottom: 1rem; color: var(--muted); font-size: 0.95rem; }
+.grid-discotecas {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.5rem;
+}
+
+.card-sala {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  overflow: hidden; transition: transform 0.2s;
+}
+.card-sala:hover { transform: translateY(-4px); background: var(--card-hover); }
+.card-sala img { width: 100%; height: 160px; object-fit: cover; }
+.card-body { padding: 1rem; }
+.card-zona { font-size: 0.8rem; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+.card-titulo { font-size: 1.15rem; margin: 0.25rem 0; }
+.card-precio { font-size: 0.9rem; color: var(--muted); }
+
+.oculto { display: none; }
+
+/* RESPONSIVE MÓVIL */
+@media (max-width: 768px) {
+  .header { padding: 1rem; }
+  .container { grid-template-columns: 1fr; margin: 1rem auto; }
+}

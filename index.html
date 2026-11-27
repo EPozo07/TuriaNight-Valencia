@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TuriaNight Valencia | Encuentra tu discoteca ideal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- CABECERA Y SELECTOR DE FECHAS -->
+  <header class="header">
+    <div class="logo">TuriaNight <span>VLC</span></div>
+    <div class="date-selector">
+      <label for="select-fecha">¿Cuándo sales?</label>
+      <select id="select-fecha">
+        <option value="normal">Este finde (Normal)</option>
+        <option value="halloween">🎃 Especial Halloween</option>
+        <option value="nochevieja">🥂 Nochevieja</option>
+        <option value="fallas">🔥 Fallas Valencia</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- BANNER DINÁMICO DE FECHA ESPECIAL -->
+  <section id="banner-evento" class="banner-evento oculto"></section>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="container">
+    
+    <!-- PANEL DE FILTROS -->
+    <aside class="filtros">
+      <h2>Filtros</h2>
+
+      <label for="filtro-zona">Zona de Valencia</label>
+      <select id="filtro-zona">
+        <option value="todas">Todas las zonas</option>
+        <option value="Ruzafa">Ruzafa</option>
+        <option value="El Carmen">El Carmen</option>
+        <option value="Playa / Marina">Playa / Marina</option>
+        <option value="Ciudad de las Artes">Ciudad de las Artes</option>
+        <option value="Blasco Ibáñez">Blasco Ibáñez</option>
+        <option value="Centro">Centro</option>
+      </select>
+
+      <label for="filtro-musica">Tipo de música</label>
+      <select id="filtro-musica">
+        <option value="todas">Cualquiera</option>
+        <option value="Reggaeton">Reggaeton / Urbano</option>
+        <option value="Comercial">Comercial / Hits</option>
+        <option value="Techno">Techno / Electrónica</option>
+        <option value="Indie">Indie / Pop Español</option>
+      </select>
+
+      <label for="filtro-precio">Presupuesto máximo: <span id="valor-precio">30€</span></label>
+      <input type="range" id="filtro-precio" min="0" max="50" value="30" step="5" />
+
+      <label for="ordenar-por">Ordenar por</label>
+      <select id="ordenar-por">
+        <option value="calidad-precio">⭐ Mejor Calidad-Precio</option>
+        <option value="precio-asc">💶 Más baratas primero</option>
+        <option value="distancia">📍 Más cerca de mí</option>
+      </select>
+
+      <button id="btn-ubicacion" class="btn-secundario">📍 Usar mi ubicación</button>
+    </aside>
+
+    <!-- RESULTADOS (AQUÍ SE PINTAN LAS TARJETAS) -->
+    <section class="resultados">
+      <div class="resultados-header">
+        <p id="contador-resultados">Cargando discotecas...</p>
+      </div>
+      <div id="grid-discotecas" class="grid-discotecas">
+        <!-- JS insertará aquí las tarjetas -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SCRIPTS EN ORDEN DE DEPENDENCIA -->
+  <script src="js/data.js"></script>
+  <script src="js/geo.js"></script>
+  <script src="js/dates.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
