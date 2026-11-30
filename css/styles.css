@@ -1,72 +1,133 @@
 :root {
-  --bg: #0b0b0f;
-  --card: #16161f;
-  --card-hover: #1e1e2a;
-  --accent: #7c3aed;
-  --accent-hover: #6d28d9;
-  --text: #f3f4f6;
+  --bg: #09090d;
+  --card: #14141d;
+  --card-hover: #1b1b27;
+  --accent: #8b5cf6;       /* Morado eléctrico */
+  --accent-glow: rgba(139, 92, 246, 0.25);
+  --cyan: #06b6d4;         /* Cian para notas y detalles */
+  --green: #10b981;        /* Verde para buena calidad-precio */
+  --text: #f9fafb;
   --muted: #9ca3af;
-  --border: #272736;
+  --border: #262635;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
 body { background: var(--bg); color: var(--text); line-height: 1.5; }
 
-/* CABECERA */
+/* CABECERA PEGAJOSA */
 .header {
+  position: sticky; top: 0; z-index: 100;
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
-  padding: 1rem 2rem; background: var(--card); border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  background: rgba(20, 20, 29, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
 }
+.header-left { display: flex; align-items: center; gap: 0.8rem; }
 .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
 .logo span { color: var(--accent); }
-
-.date-selector { display: flex; align-items: center; gap: 0.5rem; }
-select, input[type="range"] {
-  background: var(--bg); color: var(--text); border: 1px solid var(--border);
-  padding: 0.5rem 0.75rem; border-radius: 8px; font-size: 0.95rem;
+.badge-ciudad {
+  background: var(--accent-glow); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4);
+  font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 999px;
 }
+
+.date-selector { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--muted); }
+
+select, .input-buscador {
+  background: var(--bg); color: var(--text); border: 1px solid var(--border);
+  padding: 0.55rem 0.85rem; border-radius: 10px; font-size: 0.92rem; outline: none; transition: border-color 0.2s;
+}
+select:focus, .input-buscador:focus { border-color: var(--accent); }
+
+/* BANNER DE FECHAS SEÑALADAS */
+.banner-evento {
+  background: linear-gradient(90deg, #4c1d95, #7c3aed, #db2777);
+  color: white; text-align: center; padding: 0.75rem 1rem;
+  font-weight: 600; font-size: 0.95rem; letter-spacing: 0.2px;
+}
+.oculto { display: none !important; }
 
 /* LAYOUT PRINCIPAL */
 .container {
-  display: grid; grid-template-columns: 280px 1fr; gap: 2rem;
-  max-width: 1200px; margin: 2rem auto; padding: 0 1rem;
+  display: grid; grid-template-columns: 290px 1fr; gap: 2rem;
+  max-width: 1240px; margin: 2rem auto; padding: 0 1.25rem;
 }
 
 /* PANEL DE FILTROS */
+.btn-movil-filtros { display: none; }
+
 .filtros {
-  background: var(--card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border);
-  display: flex; flex-direction: column; gap: 0.85rem; height: fit-content;
+  background: var(--card); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 0.9rem; height: fit-content;
+  position: sticky; top: 85px;
 }
-.filtros h2 { font-size: 1.2rem; margin-bottom: 0.25rem; }
-.filtros label { font-size: 0.85rem; color: var(--muted); }
+.filtros-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; }
+.filtros h2 { font-size: 1.15rem; font-weight: 700; }
+.btn-link { background: none; border: none; color: var(--accent); font-size: 0.85rem; cursor: pointer; }
+.btn-link:hover { text-decoration: underline; }
+
+.filtros label { font-size: 0.85rem; color: var(--muted); margin-bottom: -0.4rem; }
+
+.slider-group { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.3rem 0; }
+.slider-group strong { color: var(--cyan); }
+input[type="range"] { accent-color: var(--accent); cursor: pointer; width: 100%; }
 
 .btn-secundario {
-  margin-top: 0.5rem; padding: 0.65rem; border-radius: 8px; border: 1px solid var(--accent);
-  background: transparent; color: var(--text); font-weight: 600; cursor: pointer; transition: 0.2s;
+  margin-top: 0.5rem; padding: 0.75rem; border-radius: 10px; border: 1px solid var(--accent);
+  background: var(--accent-glow); color: var(--text); font-weight: 600; cursor: pointer; transition: 0.2s;
 }
-.btn-secundario:hover { background: var(--accent); }
+.btn-secundario:hover { background: var(--accent); box-shadow: 0 0 16px var(--accent-glow); }
 
-/* GRID DE DISCOTECAS */
-.resultados-header { margin-bottom: 1rem; color: var(--muted); font-size: 0.95rem; }
+/* ZONA DE RESULTADOS */
+.resultados-top {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.input-buscador { flex: 1; min-width: 240px; background: var(--card); }
+.contador { color: var(--muted); font-size: 0.9rem; }
+
 .grid-discotecas {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.5rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;
 }
 
+/* TARJETAS DE DISCOTECAS (PREPARADAS PARA SESIÓN 2 Y 3) */
 .card-sala {
-  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-  overflow: hidden; transition: transform 0.2s;
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; transition: transform 0.25s, border-color 0.25s; display: flex; flex-direction: column;
 }
-.card-sala:hover { transform: translateY(-4px); background: var(--card-hover); }
-.card-sala img { width: 100%; height: 160px; object-fit: cover; }
-.card-body { padding: 1rem; }
-.card-zona { font-size: 0.8rem; color: var(--accent); font-weight: 700; text-transform: uppercase; }
-.card-titulo { font-size: 1.15rem; margin: 0.25rem 0; }
-.card-precio { font-size: 0.9rem; color: var(--muted); }
+.card-sala:hover { transform: translateY(-5px); border-color: var(--accent); background: var(--card-hover); }
 
-.oculto { display: none; }
+.card-img-wrapper { position: relative; height: 175px; }
+.card-sala img { width: 100%; height: 100%; object-fit: cover; }
+
+.badge-nota {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(9, 9, 13, 0.85); backdrop-filter: blur(6px);
+  border: 1px solid var(--green); color: #34d399;
+  padding: 0.25rem 0.6rem; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+}
+
+.card-body { padding: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+.card-zona { font-size: 0.75rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.card-titulo { font-size: 1.2rem; font-weight: 700; }
+.card-precio { font-size: 0.92rem; color: var(--muted); }
+.card-precio strong { color: var(--text); font-size: 1.05rem; }
+
+.card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.tag-musica {
+  background: #1f1f2e; color: #d1d5db; font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 6px;
+}
 
 /* RESPONSIVE MÓVIL */
 @media (max-width: 768px) {
-  .header { padding: 1rem; }
-  .container { grid-template-columns: 1fr; margin: 1rem auto; }
+  .header { padding: 0.9rem 1rem; }
+  .container { grid-template-columns: 1fr; margin: 1rem auto; gap: 1rem; }
+  
+  .btn-movil-filtros {
+    display: block; width: 100%; padding: 0.75rem; border-radius: 10px;
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    font-weight: 600; cursor: pointer;
+  }
+  .filtros { position: static; display: none; }
+  .filtros.abierto { display: flex; }
 }

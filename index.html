@@ -10,7 +10,11 @@
 
   <!-- CABECERA Y SELECTOR DE FECHAS -->
   <header class="header">
-    <div class="logo">TuriaNight <span>VLC</span></div>
+    <div class="header-left">
+      <div class="logo">TuriaNight <span>VLC</span></div>
+      <span class="badge-ciudad">📍 Valencia</span>
+    </div>
+
     <div class="date-selector">
       <label for="select-fecha">¿Cuándo sales?</label>
       <select id="select-fecha">
@@ -28,9 +32,17 @@
   <!-- CONTENEDOR PRINCIPAL -->
   <main class="container">
     
+    <!-- BOTÓN FILTROS SOLO VISIBLE EN MÓVIL -->
+    <button id="btn-toggle-filtros" class="btn-movil-filtros">
+      🎛️ Mostrar / Ocultar Filtros
+    </button>
+
     <!-- PANEL DE FILTROS -->
-    <aside class="filtros">
-      <h2>Filtros</h2>
+    <aside id="panel-filtros" class="filtros">
+      <div class="filtros-header">
+        <h2>Filtros</h2>
+        <button id="btn-reset-filtros" class="btn-link">Limpiar</button>
+      </div>
 
       <label for="filtro-zona">Zona de Valencia</label>
       <select id="filtro-zona">
@@ -52,8 +64,17 @@
         <option value="Indie">Indie / Pop Español</option>
       </select>
 
-      <label for="filtro-precio">Presupuesto máximo: <span id="valor-precio">30€</span></label>
-      <input type="range" id="filtro-precio" min="0" max="50" value="30" step="5" />
+      <label for="filtro-edad">Edad mínima</label>
+      <select id="filtro-edad">
+        <option value="todas">Cualquiera (+18)</option>
+        <option value="18">Acceso +18</option>
+        <option value="21">Ambiente +21</option>
+      </select>
+
+      <div class="slider-group">
+        <label for="filtro-precio">Presupuesto máximo: <strong id="valor-precio">30€</strong></label>
+        <input type="range" id="filtro-precio" min="0" max="50" value="30" step="5" />
+      </div>
 
       <label for="ordenar-por">Ordenar por</label>
       <select id="ordenar-por">
@@ -65,11 +86,18 @@
       <button id="btn-ubicacion" class="btn-secundario">📍 Usar mi ubicación</button>
     </aside>
 
-    <!-- RESULTADOS (AQUÍ SE PINTAN LAS TARJETAS) -->
+    <!-- RESULTADOS (BUSCADOR + GRID DE TARJETAS) -->
     <section class="resultados">
-      <div class="resultados-header">
-        <p id="contador-resultados">Cargando discotecas...</p>
+      <div class="resultados-top">
+        <input 
+          type="text" 
+          id="buscador-nombre" 
+          class="input-buscador" 
+          placeholder="🔍 Buscar discoteca o calle (ej. Mya, Ruzafa, Marina...)" 
+        />
+        <p id="contador-resultados" class="contador">Cargando discotecas...</p>
       </div>
+
       <div id="grid-discotecas" class="grid-discotecas">
         <!-- JS insertará aquí las tarjetas -->
       </div>
