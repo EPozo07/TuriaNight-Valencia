@@ -1,27 +1,27 @@
+/* colores de la web */
 :root {
   --bg: #09090d;
   --card: #14141d;
   --card-hover: #1b1b27;
-  --accent: #8b5cf6;       /* Morado eléctrico */
+  --accent: #8b5cf6;
   --accent-glow: rgba(139, 92, 246, 0.25);
-  --cyan: #06b6d4;         /* Cian para notas y detalles */
-  --green: #10b981;        /* Verde para buena calidad-precio */
+  --cyan: #06b6d4;
+  --green: #10b981;
   --text: #f9fafb;
   --muted: #9ca3af;
   --border: #262635;
 }
 
+/* reset general */
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
 body { background: var(--bg); color: var(--text); line-height: 1.5; }
 
-/* CABECERA PEGAJOSA */
+/* cabecera fija */
 .header {
   position: sticky; top: 0; z-index: 100;
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
-  padding: 1rem 2rem;
-  background: rgba(20, 20, 29, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem; background: rgba(20, 20, 29, 0.88);
+  backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
 }
 .header-left { display: flex; align-items: center; gap: 0.8rem; }
 .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
@@ -32,40 +32,35 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; }
 }
 
 .date-selector { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--muted); }
-
 select, .input-buscador {
   background: var(--bg); color: var(--text); border: 1px solid var(--border);
   padding: 0.55rem 0.85rem; border-radius: 10px; font-size: 0.92rem; outline: none; transition: border-color 0.2s;
 }
 select:focus, .input-buscador:focus { border-color: var(--accent); }
 
-/* BANNER DE FECHAS SEÑALADAS */
+/* banner de fechas especiales */
 .banner-evento {
   background: linear-gradient(90deg, #4c1d95, #7c3aed, #db2777);
-  color: white; text-align: center; padding: 0.75rem 1rem;
-  font-weight: 600; font-size: 0.95rem; letter-spacing: 0.2px;
+  color: white; text-align: center; padding: 0.75rem 1rem; font-weight: 600; font-size: 0.95rem;
 }
 .oculto { display: none !important; }
 
-/* LAYOUT PRINCIPAL */
+/* layout principal */
 .container {
   display: grid; grid-template-columns: 290px 1fr; gap: 2rem;
   max-width: 1240px; margin: 2rem auto; padding: 0 1.25rem;
 }
 
-/* PANEL DE FILTROS */
+/* panel de filtros */
 .btn-movil-filtros { display: none; }
-
 .filtros {
   background: var(--card); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border);
-  display: flex; flex-direction: column; gap: 0.9rem; height: fit-content;
-  position: sticky; top: 85px;
+  display: flex; flex-direction: column; gap: 0.9rem; height: fit-content; position: sticky; top: 85px;
 }
 .filtros-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem; }
 .filtros h2 { font-size: 1.15rem; font-weight: 700; }
 .btn-link { background: none; border: none; color: var(--accent); font-size: 0.85rem; cursor: pointer; }
 .btn-link:hover { text-decoration: underline; }
-
 .filtros label { font-size: 0.85rem; color: var(--muted); margin-bottom: -0.4rem; }
 
 .slider-group { display: flex; flex-direction: column; gap: 0.5rem; margin: 0.3rem 0; }
@@ -78,33 +73,24 @@ input[type="range"] { accent-color: var(--accent); cursor: pointer; width: 100%;
 }
 .btn-secundario:hover { background: var(--accent); box-shadow: 0 0 16px var(--accent-glow); }
 
-/* ZONA DE RESULTADOS */
-.resultados-top {
-  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
-  margin-bottom: 1.25rem;
-}
+/* buscador y rejilla de resultados */
+.resultados-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem; }
 .input-buscador { flex: 1; min-width: 240px; background: var(--card); }
 .contador { color: var(--muted); font-size: 0.9rem; }
+.grid-discotecas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
 
-.grid-discotecas {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;
-}
-
-/* TARJETAS DE DISCOTECAS (PREPARADAS PARA SESIÓN 2 Y 3) */
+/* tarjetas de discotecas */
 .card-sala {
   background: var(--card); border: 1px solid var(--border); border-radius: 16px;
   overflow: hidden; transition: transform 0.25s, border-color 0.25s; display: flex; flex-direction: column;
 }
 .card-sala:hover { transform: translateY(-5px); border-color: var(--accent); background: var(--card-hover); }
-
 .card-img-wrapper { position: relative; height: 175px; }
 .card-sala img { width: 100%; height: 100%; object-fit: cover; }
 
 .badge-nota {
-  position: absolute; top: 12px; right: 12px;
-  background: rgba(9, 9, 13, 0.85); backdrop-filter: blur(6px);
-  border: 1px solid var(--green); color: #34d399;
-  padding: 0.25rem 0.6rem; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+  position: absolute; top: 12px; right: 12px; background: rgba(9, 9, 13, 0.85); backdrop-filter: blur(6px);
+  border: 1px solid var(--green); color: #34d399; padding: 0.25rem 0.6rem; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
 }
 
 .card-body { padding: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
@@ -112,21 +98,16 @@ input[type="range"] { accent-color: var(--accent); cursor: pointer; width: 100%;
 .card-titulo { font-size: 1.2rem; font-weight: 700; }
 .card-precio { font-size: 0.92rem; color: var(--muted); }
 .card-precio strong { color: var(--text); font-size: 1.05rem; }
-
 .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
-.tag-musica {
-  background: #1f1f2e; color: #d1d5db; font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 6px;
-}
+.tag-musica { background: #1f1f2e; color: #d1d5db; font-size: 0.75rem; padding: 0.2rem 0.55rem; border-radius: 6px; }
 
-/* RESPONSIVE MÓVIL */
+/* adaptación móvil */
 @media (max-width: 768px) {
   .header { padding: 0.9rem 1rem; }
   .container { grid-template-columns: 1fr; margin: 1rem auto; gap: 1rem; }
-  
   .btn-movil-filtros {
     display: block; width: 100%; padding: 0.75rem; border-radius: 10px;
-    background: var(--card); color: var(--text); border: 1px solid var(--border);
-    font-weight: 600; cursor: pointer;
+    background: var(--card); color: var(--text); border: 1px solid var(--border); font-weight: 600; cursor: pointer;
   }
   .filtros { position: static; display: none; }
   .filtros.abierto { display: flex; }

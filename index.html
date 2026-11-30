@@ -8,7 +8,7 @@
 </head>
 <body>
 
-  <!-- CABECERA Y SELECTOR DE FECHAS -->
+  <!-- cabecera y selector de fechas -->
   <header class="header">
     <div class="header-left">
       <div class="logo">TuriaNight <span>VLC</span></div>
@@ -17,7 +17,7 @@
 
     <div class="date-selector">
       <label for="select-fecha">¿Cuándo sales?</label>
-      <select id="select-fecha">
+      <select id="select-fecha" onchange="actualizarWeb()">
         <option value="normal">Este finde (Normal)</option>
         <option value="halloween">🎃 Especial Halloween</option>
         <option value="nochevieja">🥂 Nochevieja</option>
@@ -26,26 +26,26 @@
     </div>
   </header>
 
-  <!-- BANNER DINÁMICO DE FECHA ESPECIAL -->
+  <!-- banner de fecha especial -->
   <section id="banner-evento" class="banner-evento oculto"></section>
 
-  <!-- CONTENEDOR PRINCIPAL -->
+  <!-- contenedor principal -->
   <main class="container">
     
-    <!-- BOTÓN FILTROS SOLO VISIBLE EN MÓVIL -->
-    <button id="btn-toggle-filtros" class="btn-movil-filtros">
+    <!-- botón filtros en móvil -->
+    <button id="btn-toggle-filtros" class="btn-movil-filtros" onclick="alternarFiltrosMovil()">
       🎛️ Mostrar / Ocultar Filtros
     </button>
 
-    <!-- PANEL DE FILTROS -->
+    <!-- panel de filtros -->
     <aside id="panel-filtros" class="filtros">
       <div class="filtros-header">
         <h2>Filtros</h2>
-        <button id="btn-reset-filtros" class="btn-link">Limpiar</button>
+        <button id="btn-reset-filtros" class="btn-link" onclick="limpiarFiltros()">Limpiar</button>
       </div>
 
       <label for="filtro-zona">Zona de Valencia</label>
-      <select id="filtro-zona">
+      <select id="filtro-zona" onchange="actualizarWeb()">
         <option value="todas">Todas las zonas</option>
         <option value="Ruzafa">Ruzafa</option>
         <option value="El Carmen">El Carmen</option>
@@ -56,7 +56,7 @@
       </select>
 
       <label for="filtro-musica">Tipo de música</label>
-      <select id="filtro-musica">
+      <select id="filtro-musica" onchange="actualizarWeb()">
         <option value="todas">Cualquiera</option>
         <option value="Reggaeton">Reggaeton / Urbano</option>
         <option value="Comercial">Comercial / Hits</option>
@@ -65,7 +65,7 @@
       </select>
 
       <label for="filtro-edad">Edad mínima</label>
-      <select id="filtro-edad">
+      <select id="filtro-edad" onchange="actualizarWeb()">
         <option value="todas">Cualquiera (+18)</option>
         <option value="18">Acceso +18</option>
         <option value="21">Ambiente +21</option>
@@ -73,20 +73,20 @@
 
       <div class="slider-group">
         <label for="filtro-precio">Presupuesto máximo: <strong id="valor-precio">30€</strong></label>
-        <input type="range" id="filtro-precio" min="0" max="50" value="30" step="5" />
+        <input type="range" id="filtro-precio" min="0" max="50" value="30" step="5" oninput="actualizarWeb()" />
       </div>
 
       <label for="ordenar-por">Ordenar por</label>
-      <select id="ordenar-por">
+      <select id="ordenar-por" onchange="actualizarWeb()">
         <option value="calidad-precio">⭐ Mejor Calidad-Precio</option>
         <option value="precio-asc">💶 Más baratas primero</option>
         <option value="distancia">📍 Más cerca de mí</option>
       </select>
 
-      <button id="btn-ubicacion" class="btn-secundario">📍 Usar mi ubicación</button>
+      <button id="btn-ubicacion" class="btn-secundario" onclick="pedirUbicacion()">📍 Usar mi ubicación</button>
     </aside>
 
-    <!-- RESULTADOS (BUSCADOR + GRID DE TARJETAS) -->
+    <!-- buscador y tarjetas -->
     <section class="resultados">
       <div class="resultados-top">
         <input 
@@ -94,18 +94,17 @@
           id="buscador-nombre" 
           class="input-buscador" 
           placeholder="🔍 Buscar discoteca o calle (ej. Mya, Ruzafa, Marina...)" 
+          oninput="actualizarWeb()"
         />
         <p id="contador-resultados" class="contador">Cargando discotecas...</p>
       </div>
 
-      <div id="grid-discotecas" class="grid-discotecas">
-        <!-- JS insertará aquí las tarjetas -->
-      </div>
+      <div id="grid-discotecas" class="grid-discotecas"></div>
     </section>
 
   </main>
 
-  <!-- SCRIPTS EN ORDEN DE DEPENDENCIA -->
+  <!-- scripts en orden -->
   <script src="js/data.js"></script>
   <script src="js/geo.js"></script>
   <script src="js/dates.js"></script>
