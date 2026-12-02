@@ -19,7 +19,8 @@ function pintarDiscotecas(lista) {
 
   // si no hay resultados, mostramos un aviso
   if (lista.length === 0) {
-    contenedor.innerHTML = "<p style='color: #9ca3af;'>No hay discotecas con esos filtros.</p>";
+    contenedor.innerHTML =
+      "<p style='color: #9ca3af;'>No hay discotecas con esos filtros (prueba a subir el presupuesto).</p>";
     return;
   }
 
@@ -31,7 +32,17 @@ function pintarDiscotecas(lista) {
     // creamos las etiquetas de música con un bucle normal
     let etiquetasMusica = "";
     for (let j = 0; j < sala.musica.length; j++) {
-      etiquetasMusica += "<span class='tag-musica'>" + sala.musica[j] + "</span>";
+      etiquetasMusica +=
+        "<span class='tag-musica'>" + sala.musica[j] + "</span>";
+    }
+
+    // si hay fiesta especial, preparamos una línea con el nombre del evento
+    let textoEvento = "";
+    if (datosFecha.evento !== "") {
+      textoEvento =
+        "<p style='color: #c4b5fd; font-size: 13px; font-weight: bold;'>" +
+        datosFecha.evento +
+        "</p>";
     }
 
     // escribimos el html de la tarjeta
@@ -39,15 +50,16 @@ function pintarDiscotecas(lista) {
       <article class="card-sala">
         <div class="card-img-wrapper">
           <img src="${sala.imagen}" alt="${sala.nombre}" />
-          <span class="badge-nota">⭐ ${sala.valoracion}</span>
+          <span class="badge-nota">${sala.valoracion}</span>
         </div>
         <div class="card-body">
           <span class="card-zona">${sala.zona} · +${sala.edadMinima} años</span>
           <h3 class="card-titulo">${sala.nombre}</h3>
+          ${textoEvento}
           <p class="card-precio">
-            Entrada desde <strong>${datosFecha.precio}€</strong> (${datosFecha.copas} copa)
+            Entrada desde <strong>${datosFecha.precio}€</strong> (${datosFecha.copas} copas)
           </p>
-          <p style="font-size: 0.8rem; color: #9ca3af;">👔 Dress code: ${sala.dressCode}</p>
+          <p style="font-size: 0.8rem; color: #9ca3af;">Dress code: ${sala.dressCode}</p>
           <div class="card-tags">${etiquetasMusica}</div>
         </div>
       </article>
@@ -57,6 +69,7 @@ function pintarDiscotecas(lista) {
 
 // botón para reiniciar todos los filtros
 function limpiarFiltros() {
+  document.getElementById("select-fecha").value = "normal";
   document.getElementById("filtro-zona").value = "todas";
   document.getElementById("filtro-musica").value = "todas";
   document.getElementById("filtro-edad").value = "todas";
