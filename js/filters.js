@@ -16,7 +16,7 @@ function filtrarLista(listaOriginal) {
 
     // 0. comprobar si abre en la fecha elegida
     if (datosFecha.activa === false) {
-      continue; // salta a la siguiente discoteca
+      continue;
     }
 
     // 1. comprobar zona
@@ -66,5 +66,40 @@ function filtrarLista(listaOriginal) {
     }
   }
 
-  return resultado;
+  // devolvemos la lista ya ordenada según lo elegido
+  return ordenarLista(resultado);
+}
+
+// ordena las discotecas con dos bucles for normales (método burbuja)
+function ordenarLista(lista) {
+  const criterio = document.getElementById("ordenar-por").value;
+
+  for (let i = 0; i < lista.length; i++) {
+    for (let j = i + 1; j < lista.length; j++) {
+      let cambiar = false;
+
+      if (criterio === "precio-asc") {
+        // más baratas primero (comparamos precio según la fecha elegida)
+        const precioA = obtenerDatosFecha(lista[i]).precio;
+        const precioB = obtenerDatosFecha(lista[j]).precio;
+        if (precioA > precioB) {
+          cambiar = true;
+        }
+      } else if (criterio === "calidad-precio") {
+        // mejor valoración primero
+        if (lista[i].valoracion < lista[j].valoracion) {
+          cambiar = true;
+        }
+      }
+
+      // intercambiamos las dos discotecas si hace falta
+      if (cambiar === true) {
+        const aux = lista[i];
+        lista[i] = lista[j];
+        lista[j] = aux;
+      }
+    }
+  }
+
+  return lista;
 }
