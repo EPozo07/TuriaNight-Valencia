@@ -45,11 +45,15 @@ function pintarDiscotecas(lista) {
         "</p>";
     }
 
-    // escribimos el html de la tarjeta
+    // escribimos el html de la tarjeta (con imagen de respaldo en onerror)
     contenedor.innerHTML += `
       <article class="card-sala">
         <div class="card-img-wrapper">
-          <img src="${sala.imagen}" alt="${sala.nombre}" />
+          <img 
+            src="${sala.imagen}" 
+            alt="${sala.nombre}" 
+            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600';" 
+          />
           <span class="badge-nota">${sala.valoracion}</span>
         </div>
         <div class="card-body">
