@@ -106,10 +106,10 @@ function abrirModal(indice) {
   }
   document.getElementById("modal-precio").textContent = textoPrecio;
 
-  // enlace a Google Maps
+  // enlace a Google Maps (coge mapsUrl de data.js)
   const enlaceMaps = document.getElementById("modal-maps");
-  if (sala.maps) {
-    enlaceMaps.href = sala.maps;
+  if (sala.mapsUrl) {
+    enlaceMaps.href = sala.mapsUrl;
   } else {
     enlaceMaps.href =
       "https://www.google.com/maps/search/?api=1&query=" +
