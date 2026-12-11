@@ -11,7 +11,7 @@ const discotecas = [
     musica: ["Reggaeton", "Comercial"],
     edadMinima: 18,
     dressCode: "Arreglado",
-    valoracion: 4.5,
+    valoracion: 3.6,
     precioNormal: { entrada: 15, consumicionesIncluidas: 1, copaExtra: 10 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Mya Horror Circus", precioEntrada: 25, consumicionesIncluidas: 1, extra: "Concurso de disfraces y decoración integral" },
@@ -31,7 +31,7 @@ const discotecas = [
     musica: ["Comercial", "Techno"],
     edadMinima: 21,
     dressCode: "Muy arreglado",
-    valoracion: 4.6,
+    valoracion: 3.8,
     precioNormal: { entrada: 20, consumicionesIncluidas: 1, copaExtra: 12 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Marina Haunted Night", precioEntrada: 30, consumicionesIncluidas: 1, extra: "Ambientación temática" },
@@ -51,7 +51,7 @@ const discotecas = [
     musica: ["Reggaeton", "Comercial"],
     edadMinima: 18,
     dressCode: "Casual / Arreglado",
-    valoracion: 4.2,
+    valoracion: 3.7,
     precioNormal: { entrada: 12, consumicionesIncluidas: 1, copaExtra: 8 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Noche de los Muertos", precioEntrada: 18, consumicionesIncluidas: 1, extra: "Chupito de bienvenida si vas disfrazado" },
@@ -71,7 +71,7 @@ const discotecas = [
     musica: ["Indie", "Comercial"],
     edadMinima: 18,
     dressCode: "Informal",
-    valoracion: 4.4,
+    valoracion: 4.5,
     precioNormal: { entrada: 10, consumicionesIncluidas: 1, copaExtra: 8 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Indie Horror Party", precioEntrada: 15, consumicionesIncluidas: 1, extra: "Premio al mejor disfraz" },
@@ -91,7 +91,7 @@ const discotecas = [
     musica: ["Techno", "Indie"],
     edadMinima: 18,
     dressCode: "Casual",
-    valoracion: 4.5,
+    valoracion: 3.2,
     precioNormal: { entrada: 14, consumicionesIncluidas: 1, copaExtra: 9 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Dark Techno Halloween", precioEntrada: 20, consumicionesIncluidas: 1, extra: "Lineup especial" },
@@ -111,7 +111,7 @@ const discotecas = [
     musica: ["Reggaeton", "Comercial"],
     edadMinima: 18,
     dressCode: "Arreglado",
-    valoracion: 4.1,
+    valoracion: 3.0,
     precioNormal: { entrada: 12, consumicionesIncluidas: 1, copaExtra: 9 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Indiana Terror Night", precioEntrada: 20, consumicionesIncluidas: 1, extra: "Decoración especial" },
@@ -131,7 +131,7 @@ const discotecas = [
     musica: ["Reggaeton", "Comercial"],
     edadMinima: 18,
     dressCode: "Casual / Arreglado",
-    valoracion: 4.0,
+    valoracion: 3.0,
     precioNormal: { entrada: 10, consumicionesIncluidas: 1, copaExtra: 7 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Halloween Universitario", precioEntrada: 15, consumicionesIncluidas: 1, extra: "Ofertas de grupo" },
@@ -171,7 +171,7 @@ const discotecas = [
     musica: ["Techno"],
     edadMinima: 18,
     dressCode: "Casual",
-    valoracion: 4.7,
+    valoracion: 4.5,
     precioNormal: { entrada: 18, consumicionesIncluidas: 1, copaExtra: 10 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Spook Halloween Rave", precioEntrada: 28, consumicionesIncluidas: 1, extra: "Sesión electrónica especial" },
@@ -191,7 +191,7 @@ const discotecas = [
     musica: ["Indie", "Comercial"],
     edadMinima: 18,
     dressCode: "Informal",
-    valoracion: 4.4,
+    valoracion: 3.5,
     precioNormal: { entrada: 10, consumicionesIncluidas: 1, copaExtra: 8 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Play Horror Pop", precioEntrada: 15, consumicionesIncluidas: 1, extra: "Dos salas con música distinta" },
@@ -211,7 +211,7 @@ const discotecas = [
     musica: ["Indie", "Techno"],
     edadMinima: 18,
     dressCode: "Casual",
-    valoracion: 4.3,
+    valoracion: 3.6,
     precioNormal: { entrada: 10, consumicionesIncluidas: 1, copaExtra: 8 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Nylon Dark Night", precioEntrada: 15, consumicionesIncluidas: 1, extra: "Ambiente alternativo" },
@@ -231,7 +231,7 @@ const discotecas = [
     musica: ["Comercial", "Reggaeton"],
     edadMinima: 21,
     dressCode: "Muy arreglado",
-    valoracion: 4.6,
+    valoracion: 3.4,
     precioNormal: { entrada: 18, consumicionesIncluidas: 1, copaExtra: 12 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Umbracle Haunted Garden", precioEntrada: 28, consumicionesIncluidas: 1, extra: "Terraza al aire libre" },
@@ -251,7 +251,7 @@ const discotecas = [
     musica: ["Techno"],
     edadMinima: 21,
     dressCode: "Casual",
-    valoracion: 4.5,
+    valoracion: 3.6,
     precioNormal: { entrada: 12, consumicionesIncluidas: 1, copaExtra: 9 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Oven Electronic Horror", precioEntrada: 18, consumicionesIncluidas: 1, extra: "Sonido clubbing" },
@@ -271,7 +271,7 @@ const discotecas = [
     musica: ["Reggaeton", "Comercial"],
     edadMinima: 18,
     dressCode: "Arreglado",
-    valoracion: 4.1,
+    valoracion: 4.0,
     precioNormal: { entrada: 12, consumicionesIncluidas: 1, copaExtra: 8 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Noche Universitaria Halloween", precioEntrada: 16, consumicionesIncluidas: 1, extra: "Fiesta temática" },
@@ -291,7 +291,7 @@ const discotecas = [
     musica: ["Comercial", "Indie"],
     edadMinima: 18,
     dressCode: "Informal",
-    valoracion: 4.2,
+    valoracion: 4.8,
     precioNormal: { entrada: 8, consumicionesIncluidas: 1, copaExtra: 7 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Halloween en Cavallers", precioEntrada: 12, consumicionesIncluidas: 1, extra: "Entrada económica" },
@@ -311,7 +311,7 @@ const discotecas = [
     musica: ["Techno"],
     edadMinima: 18,
     dressCode: "Casual",
-    valoracion: 4.7,
+    valoracion: 4.3,
     precioNormal: { entrada: 18, consumicionesIncluidas: 1, copaExtra: 10 },
     fechasEspeciales: {
       halloween: { activa: true, nombreEvento: "Barraca Halloween Special", precioEntrada: 25, consumicionesIncluidas: 1, extra: "Templo del techno valenciano" },
