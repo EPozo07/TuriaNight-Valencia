@@ -79,41 +79,34 @@ function abrirModal(indice) {
   const sala = listaActual[indice];
   const datosFecha = obtenerDatosFecha(sala);
 
-  document.getElementById("modal-img").src = sala.imagen;
   document.getElementById("modal-titulo").textContent = sala.nombre;
   document.getElementById("modal-zona").textContent =
     sala.zona + " · +" + sala.edadMinima + " años";
   document.getElementById("modal-direccion").textContent =
-    "Dirección: " + sala.direccion;
+    "📍 " + sala.direccion;
 
   // si tiene horario en data.js lo ponemos, si no ponemos uno por defecto
   if (sala.horario) {
-    document.getElementById("modal-horario").textContent =
-      "Horario: " + sala.horario;
+    document.getElementById("modal-horario").textContent = "🕒 " + sala.horario;
   } else {
-    document.getElementById("modal-horario").textContent =
-      "Horario: 00:00 a 06:30";
+    document.getElementById("modal-horario").textContent = "🕒 00:00 a 06:30";
   }
 
-  // si hay evento especial en esa fecha lo mostramos
-  if (datosFecha.evento !== "") {
-    document.getElementById("modal-evento").textContent =
-      "Evento especial: " + datosFecha.evento;
-  } else {
-    document.getElementById("modal-evento").textContent =
-      "Sesión habitual de fin de semana";
-  }
-
-  document.getElementById("modal-precio").textContent =
-    "Entrada: " +
+  // mostramos precio (y el nombre del evento si hay fiesta especial)
+  let textoPrecio =
+    "💶 Entrada: " +
     datosFecha.precio +
     "€ (" +
     datosFecha.copas +
     " copas) · Copa extra: " +
     sala.precioNormal.copaExtra +
     "€";
+  if (datosFecha.evento !== "") {
+    textoPrecio = "🎉 " + datosFecha.evento + " | " + textoPrecio;
+  }
+  document.getElementById("modal-precio").textContent = textoPrecio;
 
-  // enlace a Google Maps (usa el campo maps o busca por nombre y dirección)
+  // enlace a Google Maps
   const enlaceMaps = document.getElementById("modal-maps");
   if (sala.maps) {
     enlaceMaps.href = sala.maps;
@@ -123,13 +116,13 @@ function abrirModal(indice) {
       encodeURIComponent(sala.nombre + " " + sala.direccion + " Valencia");
   }
 
-  // quitamos la clase oculto para enseñar la ventana
-  document.getElementById("modal-sala").classList.remove("oculto");
+  // quitamos la clase oculto de #modal-detalle para enseñar la ventana
+  document.getElementById("modal-detalle").classList.remove("oculto");
 }
 
 // cierra la ventana emergente
 function cerrarModal() {
-  document.getElementById("modal-sala").classList.add("oculto");
+  document.getElementById("modal-detalle").classList.add("oculto");
 }
 
 // botón para reiniciar todos los filtros
