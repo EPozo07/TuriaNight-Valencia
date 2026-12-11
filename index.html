@@ -104,6 +104,21 @@
 
   </main>
 
+  <!-- ventana de detalles (oculta al empezar) -->
+  <div id="modal-detalle" class="modal-fondo oculto">
+    <div class="modal-caja">
+      <button class="btn-cerrar-modal" onclick="cerrarModal()">✖</button>
+      <h2 id="modal-titulo">Nombre de la discoteca</h2>
+      <p id="modal-zona" class="card-zona">Zona</p>
+      <p id="modal-direccion" class="modal-dato">📍 Dirección...</p>
+      <p id="modal-horario" class="modal-dato">🕒 Horario...</p>
+      <p id="modal-precio" class="modal-dato">💶 Precio...</p>
+      <a id="modal-maps" href="#" target="_blank" class="btn-secundario" style="display: block; text-align: center; text-decoration: none; margin-top: 15px;">
+        🗺️ Abrir en Google Maps
+      </a>
+    </div>
+  </div>
+
   <!-- scripts en orden -->
   <script src="js/data.js"></script>
   <script src="js/geo.js"></script>
