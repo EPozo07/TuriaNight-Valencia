@@ -1,12 +1,15 @@
+// guardamos la lista que se está viendo en pantalla para saber cuál se pulsa
+let listaActual = [];
+
 // función principal que actualiza toda la pantalla
 function actualizarWeb() {
   // actualizamos el numerito del slider de precio
   const precioMax = document.getElementById("filtro-precio").value;
   document.getElementById("valor-precio").textContent = precioMax + "€";
 
-  // filtramos la lista y la pintamos
-  const listaFiltrada = filtrarLista(discotecas);
-  pintarDiscotecas(listaFiltrada);
+  // filtramos la lista, la guardamos y la pintamos
+  listaActual = filtrarLista(discotecas);
+  pintarDiscotecas(listaActual);
 }
 
 // dibuja las tarjetas en el html
@@ -45,9 +48,9 @@ function pintarDiscotecas(lista) {
         "</p>";
     }
 
-    // escribimos el html de la tarjeta (con imagen de respaldo en onerror)
+    // escribimos el html de la tarjeta (con onclick para abrir su ficha)
     contenedor.innerHTML += `
-      <article class="card-sala">
+      <article class="card-sala" onclick="abrirModal(${i})" style="cursor: pointer;">
         <div class="card-img-wrapper">
           <img 
             src="${sala.imagen}" 
@@ -69,6 +72,64 @@ function pintarDiscotecas(lista) {
       </article>
     `;
   }
+}
+
+// abre la ventana con los detalles de la discoteca pulsada
+function abrirModal(indice) {
+  const sala = listaActual[indice];
+  const datosFecha = obtenerDatosFecha(sala);
+
+  document.getElementById("modal-img").src = sala.imagen;
+  document.getElementById("modal-titulo").textContent = sala.nombre;
+  document.getElementById("modal-zona").textContent =
+    sala.zona + " · +" + sala.edadMinima + " años";
+  document.getElementById("modal-direccion").textContent =
+    "Dirección: " + sala.direccion;
+
+  // si tiene horario en data.js lo ponemos, si no ponemos uno por defecto
+  if (sala.horario) {
+    document.getElementById("modal-horario").textContent =
+      "Horario: " + sala.horario;
+  } else {
+    document.getElementById("modal-horario").textContent =
+      "Horario: 00:00 a 06:30";
+  }
+
+  // si hay evento especial en esa fecha lo mostramos
+  if (datosFecha.evento !== "") {
+    document.getElementById("modal-evento").textContent =
+      "Evento especial: " + datosFecha.evento;
+  } else {
+    document.getElementById("modal-evento").textContent =
+      "Sesión habitual de fin de semana";
+  }
+
+  document.getElementById("modal-precio").textContent =
+    "Entrada: " +
+    datosFecha.precio +
+    "€ (" +
+    datosFecha.copas +
+    " copas) · Copa extra: " +
+    sala.precioNormal.copaExtra +
+    "€";
+
+  // enlace a Google Maps (usa el campo maps o busca por nombre y dirección)
+  const enlaceMaps = document.getElementById("modal-maps");
+  if (sala.maps) {
+    enlaceMaps.href = sala.maps;
+  } else {
+    enlaceMaps.href =
+      "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent(sala.nombre + " " + sala.direccion + " Valencia");
+  }
+
+  // quitamos la clase oculto para enseñar la ventana
+  document.getElementById("modal-sala").classList.remove("oculto");
+}
+
+// cierra la ventana emergente
+function cerrarModal() {
+  document.getElementById("modal-sala").classList.add("oculto");
 }
 
 // botón para reiniciar todos los filtros
