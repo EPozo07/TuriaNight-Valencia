@@ -16,9 +16,16 @@ function actualizarWeb() {
 function pintarDiscotecas(lista) {
   const contenedor = document.getElementById("grid-discotecas");
   const contador = document.getElementById("contador-resultados");
+  const criterioOrden = document.getElementById("ordenar-por").value;
 
   contenedor.innerHTML = "";
   contador.textContent = lista.length + " discotecas encontradas en Valencia";
+
+  // si eligió ordenar por distancia pero aún no activó su ubicación, avisamos
+  if (criterioOrden === "distancia" && ubicacionActiva === false) {
+    contador.textContent +=
+      " (Pulsa 'Usar mi ubicación' para ordenar por cercanía)";
+  }
 
   // si no hay resultados, mostramos un aviso
   if (lista.length === 0) {
@@ -48,6 +55,15 @@ function pintarDiscotecas(lista) {
         "</p>";
     }
 
+    // si la ubicación está activa, mostramos la distancia en km de geo.js
+    let textoDistancia = "";
+    if (ubicacionActiva === true) {
+      textoDistancia =
+        "<p style='color: #06b6d4; font-size: 13px; font-weight: bold;'>📍 A " +
+        sala.distanciaKm +
+        " km de ti</p>";
+    }
+
     // escribimos el html de la tarjeta (con onclick para abrir su ficha)
     contenedor.innerHTML += `
       <article class="card-sala" onclick="abrirModal(${i})" style="cursor: pointer;">
@@ -63,6 +79,7 @@ function pintarDiscotecas(lista) {
           <span class="card-zona">${sala.zona} · +${sala.edadMinima} años</span>
           <h3 class="card-titulo">${sala.nombre}</h3>
           ${textoEvento}
+          ${textoDistancia}
           <p class="card-precio">
             Entrada desde <strong>${datosFecha.precio}€</strong> (${datosFecha.copas} copas)
           </p>

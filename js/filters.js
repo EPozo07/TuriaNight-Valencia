@@ -90,6 +90,11 @@ function ordenarLista(lista) {
         if (lista[i].valoracion < lista[j].valoracion) {
           cambiar = true;
         }
+      } else if (criterio === "distancia" && ubicacionActiva === true) {
+        // más cerca de mí primero (comparamos distanciaKm calculada en geo.js)
+        if (lista[i].distanciaKm > lista[j].distanciaKm) {
+          cambiar = true;
+        }
       }
 
       // intercambiamos las dos discotecas si hace falta
