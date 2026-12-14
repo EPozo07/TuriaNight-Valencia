@@ -1,6 +1,15 @@
 // variable para saber si ya tenemos la ubicación del usuario
 let ubicacionActiva = false;
 
+function alternarUbicacion() {
+  if (ubicacionActiva) {
+    desactivarUbicacion();
+    return;
+  }
+
+  pedirUbicacion();
+}
+
 // pide permiso al navegador para saber dónde estás
 function pedirUbicacion() {
   if (!navigator.geolocation) {
@@ -16,10 +25,10 @@ function pedirUbicacion() {
       calcularDistancias(miLat, miLng);
       ubicacionActiva = true;
 
-      // cambiamos el texto del botón para avisar de que ya está activa
+      // cambiamos el texto del botón para permitir desactivar la ubicación
       const boton = document.getElementById("btn-ubicacion");
       if (boton) {
-        boton.textContent = "Ubicación activada";
+        boton.textContent = "📍 Desactivar mi ubicación";
       }
 
       // volvemos a pintar la web para que salgan los km en las tarjetas
@@ -29,6 +38,26 @@ function pedirUbicacion() {
       alert("No se pudo obtener tu ubicación. Revisa los permisos del navegador.");
     }
   );
+}
+
+function desactivarUbicacion() {
+  ubicacionActiva = false;
+
+  for (let i = 0; i < discotecas.length; i++) {
+    delete discotecas[i].distanciaKm;
+  }
+
+  const criterioOrden = document.getElementById("ordenar-por");
+  if (criterioOrden.value === "distancia") {
+    criterioOrden.value = "calidad-precio";
+  }
+
+  const boton = document.getElementById("btn-ubicacion");
+  if (boton) {
+    boton.textContent = "📍 Usar mi ubicación";
+  }
+
+  actualizarWeb();
 }
 
 // calcula los km aproximados desde tu posición hasta cada discoteca
