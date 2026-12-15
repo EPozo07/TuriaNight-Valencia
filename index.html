@@ -26,19 +26,19 @@
     </div>
   </header>
 
-  <!-- banner de fecha especial -->
-  <section id="banner-evento" class="banner-evento oculto"></section>
+  <!-- banner de fecha especial con aviso accesible -->
+  <section id="banner-evento" class="banner-evento oculto" role="status" aria-live="polite"></section>
 
   <!-- contenedor principal -->
   <main class="container">
     
     <!-- botón filtros en móvil -->
-    <button id="btn-toggle-filtros" class="btn-movil-filtros" onclick="alternarFiltrosMovil()">
+    <button id="btn-toggle-filtros" class="btn-movil-filtros" aria-expanded="false" aria-controls="panel-filtros" onclick="alternarFiltrosMovil()">
       🎛️ Mostrar / Ocultar Filtros
     </button>
 
     <!-- panel de filtros -->
-    <aside id="panel-filtros" class="filtros">
+    <aside id="panel-filtros" class="filtros" aria-label="Filtros de búsqueda">
       <div class="filtros-header">
         <h2>Filtros</h2>
         <button id="btn-reset-filtros" class="btn-link" onclick="limpiarFiltros()">Limpiar</button>
@@ -83,12 +83,13 @@
         <option value="distancia">📍 Más cerca de mí</option>
       </select>
 
-      <button id="btn-ubicacion" class="btn-secundario" onclick="alternarUbicacion()">📍 Usar mi ubicación</button>
+      <button id="btn-ubicacion" class="btn-secundario" onclick="pedirUbicacion()">📍 Usar mi ubicación</button>
     </aside>
 
     <!-- buscador y tarjetas -->
-    <section class="resultados">
+    <section class="resultados" aria-label="Resultados de discotecas">
       <div class="resultados-top">
+        <label for="buscador-nombre" class="oculto">Buscar discoteca o calle</label>
         <input 
           type="text" 
           id="buscador-nombre" 
@@ -96,7 +97,7 @@
           placeholder="🔍 Buscar discoteca o calle (ej. Mya, Ruzafa, Marina...)" 
           oninput="actualizarWeb()"
         />
-        <p id="contador-resultados" class="contador">Cargando discotecas...</p>
+        <p id="contador-resultados" class="contador" aria-live="polite">Cargando discotecas...</p>
       </div>
 
       <div id="grid-discotecas" class="grid-discotecas"></div>
@@ -104,16 +105,16 @@
 
   </main>
 
-  <!-- ventana de detalles (oculta al empezar) -->
-  <div id="modal-detalle" class="modal-fondo oculto">
+  <!-- ventana de detalles accesible (oculta al empezar) -->
+  <div id="modal-detalle" class="modal-fondo oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
     <div class="modal-caja">
-      <button class="btn-cerrar-modal" onclick="cerrarModal()">✖</button>
+      <button class="btn-cerrar-modal" aria-label="Cerrar ventana de detalles" onclick="cerrarModal()">✖</button>
       <h2 id="modal-titulo">Nombre de la discoteca</h2>
       <p id="modal-zona" class="card-zona">Zona</p>
       <p id="modal-direccion" class="modal-dato">📍 Dirección...</p>
       <p id="modal-horario" class="modal-dato">🕒 Horario...</p>
       <p id="modal-precio" class="modal-dato">💶 Precio...</p>
-      <a id="modal-maps" href="#" target="_blank" class="btn-secundario" style="display: block; text-align: center; text-decoration: none; margin-top: 15px;">
+      <a id="modal-maps" href="#" target="_blank" rel="noopener noreferrer" class="btn-secundario btn-maps">
         🗺️ Abrir en Google Maps
       </a>
     </div>

@@ -12,9 +12,18 @@ body {
   line-height: 1.5;
 }
 
-/* clase para ocultar cosas desde js */
+/* clase para ocultar elementos desde js */
 .oculto {
   display: none !important;
+}
+
+/* foco visible para navegación con teclado (accesibilidad wcag) */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
 }
 
 /* cabecera */
@@ -41,7 +50,7 @@ body {
 }
 
 .logo span {
-  color: #8b5cf6;
+  color: #a78bfa;
 }
 
 .badge-ciudad {
@@ -50,7 +59,7 @@ body {
   padding: 4px 10px;
   border-radius: 20px;
   font-size: 13px;
-  color: #9ca3af;
+  color: #d1d5db;
 }
 
 .date-selector {
@@ -61,7 +70,7 @@ body {
 
 /* banner de fecha especial */
 .banner-evento {
-  background-color: #8b5cf6;
+  background-color: #7c3aed;
   color: #ffffff;
   text-align: center;
   padding: 10px 16px;
@@ -99,7 +108,7 @@ body {
 
 .filtros label {
   font-size: 13px;
-  color: #9ca3af;
+  color: #d1d5db;
 }
 
 select,
@@ -122,7 +131,7 @@ select,
 .btn-link {
   background: none;
   border: none;
-  color: #8b5cf6;
+  color: #a78bfa;
   cursor: pointer;
   font-size: 13px;
   text-decoration: underline;
@@ -136,10 +145,18 @@ select,
   padding: 10px;
   cursor: pointer;
   font-weight: bold;
+  transition: background-color 0.2s ease;
 }
 
 .btn-secundario:hover {
-  background-color: #8b5cf6;
+  background-color: #7c3aed;
+}
+
+.btn-maps {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  margin-top: 15px;
 }
 
 .btn-movil-filtros {
@@ -168,7 +185,7 @@ select,
 
 .contador {
   font-size: 14px;
-  color: #9ca3af;
+  color: #d1d5db;
 }
 
 .grid-discotecas {
@@ -186,10 +203,12 @@ select,
   display: flex;
   flex-direction: column;
   cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .card-sala:hover {
   border-color: #8b5cf6;
+  transform: translateY(-4px);
 }
 
 .card-img-wrapper {
@@ -207,7 +226,7 @@ select,
   position: absolute;
   top: 10px;
   right: 10px;
-  background-color: #10b981;
+  background-color: #059669;
   color: #ffffff;
   font-weight: bold;
   font-size: 12px;
@@ -224,7 +243,7 @@ select,
 
 .card-zona {
   font-size: 12px;
-  color: #8b5cf6;
+  color: #a78bfa;
   font-weight: bold;
   text-transform: uppercase;
 }
@@ -247,7 +266,7 @@ select,
 
 .tag-musica {
   background-color: #1f1f2e;
-  color: #9ca3af;
+  color: #d1d5db;
   font-size: 12px;
   padding: 3px 8px;
   border-radius: 6px;
@@ -286,7 +305,7 @@ select,
   right: 15px;
   background: none;
   border: none;
-  color: #9ca3af;
+  color: #d1d5db;
   font-size: 18px;
   cursor: pointer;
 }
