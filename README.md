@@ -43,3 +43,27 @@ Se ha elegido un tema oscuro pensado para el ocio nocturno:
 - Ventana modal con dirección exacta, horario, precio y enlace directo a Google Maps.
 
 ---
+
+## 4. Accesibilidad, validación y pruebas
+
+- **Accesibilidad (WCAG 2.1 AA):**
+  - Etiquetas `<label for="...">` asociadas a todos los controles y formularios para que no haya ningún tipo de error.
+  - Atributos ARIA en el modal (`role="dialog"`, `aria-modal="true"`, `aria-labelledby`), en avisos dinámicos (`aria-live="polite"`) y `aria-label` en botones de icono. Como ejemplo, esto seriviria para personas ciegas que no puedan ver lo que hacen, gracias a esto el lector de pantalla le ayudaria a seguir la web.
+  - Ajuste de tonos de gris y morado para superar el ratio de contraste mínimo de 4.5:1.
+  - Verificado con la auditoría Lighthouse de Chrome
+- **Validación y navegadores:**
+  - Hoja de estilos comprobada en el validador CSS de la W3C sin errores.
+  - Probado en escritorio (Google Chrome y Mozilla Firefox) y en móvil (Android/iOS) desde el enlace HTTPS de Vercel.
+
+---
+
+## 5. Problemas encontrados y soluciones
+
+1. **Bloqueo del GPS en local:** Al abrir el HTML directamente en el navegador, la geolocalización fallaba por seguridad y a veces tardaba en activar y desactivar la ubicación, pero lo hemos podido arreglar cambiando el index.html en la función a la que se llama al hacer click al boton de la ubicación cambiándola a una ya creada, pasando de pedirUbicación() a alternarUbicación().
+2. **Fotos de distintos tamaños:** Las imágenes reales a veces fallaban y no encontrabamos la manera de que todas cargasen sin que ninguna tenga cualquier error, lo que hicimos para ello era subirlas todas a github, ya que asi estaban subidasa un servidor y como esta conectado a nuestro repositorio, ha facilitado a la hora de subirlas.
+3. **Obtener ubicación de los datos de las discotecas** El archivo de ui.js no recogía debidamente la información desde data.js, al abrir el modal el enlace salía correctamente gracias a un código de "rescate", igualmente, se decidió recoger correctamente la variable de data.js. Pasando en ui.js de recoger "sala.maps" a "sala.mapsUrl"
+
+---
+
+## 6. Declaración de uso de herramientas de apoyo (IA)
+
