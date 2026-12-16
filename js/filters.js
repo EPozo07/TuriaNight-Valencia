@@ -78,7 +78,12 @@ function ordenarLista(lista) {
     for (let j = i + 1; j < lista.length; j++) {
       let cambiar = false;
 
-      if (criterio === "por-defecto") {
+  if (criterio === "por-defecto") {
+        // alfabéticamente (A-Z)
+        if (lista[i].nombre.toLowerCase() > lista[j].nombre.toLowerCase()) {
+          cambiar = true;
+        }
+      } else if (criterio === "precio-asc") {
         // más baratas primero (comparamos precio según la fecha elegida)
         const precioA = obtenerDatosFecha(lista[i]).precio;
         const precioB = obtenerDatosFecha(lista[j]).precio;
@@ -96,7 +101,6 @@ function ordenarLista(lista) {
           cambiar = true;
         }
       }
-
       // intercambiamos las dos discotecas si hace falta
       if (cambiar === true) {
         const aux = lista[i];
