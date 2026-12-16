@@ -78,7 +78,7 @@ function ordenarLista(lista) {
     for (let j = i + 1; j < lista.length; j++) {
       let cambiar = false;
 
-      if (criterio === "precio-asc") {
+      if (criterio === "por-defecto") {
         // más baratas primero (comparamos precio según la fecha elegida)
         const precioA = obtenerDatosFecha(lista[i]).precio;
         const precioB = obtenerDatosFecha(lista[j]).precio;
@@ -95,9 +95,6 @@ function ordenarLista(lista) {
         if (lista[i].distanciaKm > lista[j].distanciaKm) {
           cambiar = true;
         }
-      } else if(criterio === "por-defecto"){
-        listaOriginal[i];
-        cambiar = true;
       }
 
       // intercambiamos las dos discotecas si hace falta
