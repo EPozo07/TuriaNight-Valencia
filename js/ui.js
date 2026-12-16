@@ -81,7 +81,7 @@ function pintarDiscotecas(lista) {
           ${textoEvento}
           ${textoDistancia}
           <p class="card-precio">
-            Entrada desde <strong>${datosFecha.precio}€</strong> (${datosFecha.copas} copas)
+            Entrada desde <strong>${datosFecha.precio}€</strong> (${datosFecha.copas} copa/s)
           </p>
           <p style="font-size: 0.8rem; color: #9ca3af;">Dress code: ${sala.dressCode}</p>
           <div class="card-tags">${etiquetasMusica}</div>
@@ -115,7 +115,7 @@ function abrirModal(indice) {
     datosFecha.precio +
     "€ (" +
     datosFecha.copas +
-    " copas) · Copa extra: " +
+    " copa/s) · Copa extra: " +
     sala.precioNormal.copaExtra +
     "€";
   if (datosFecha.evento !== "") {
