@@ -95,6 +95,9 @@ function ordenarLista(lista) {
         if (lista[i].distanciaKm > lista[j].distanciaKm) {
           cambiar = true;
         }
+      } else if(criterio === "por-defecto"){
+        listaOriginal[i];
+        cambiar = true;
       }
 
       // intercambiamos las dos discotecas si hace falta
