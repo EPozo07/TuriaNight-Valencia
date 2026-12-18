@@ -13,8 +13,9 @@ Aplicación web para buscar y filtrar discotecas o salas de fiesta en Valencia s
 El proyecto está hecho con HTML, CSS y JavaScript para mantener el código limpio y fácil de mantener con las herramientas que hemos dado en clase:
 
 - "index.html" y "css/styles.css" (**[Eloy]**): Maquetación semántica, diseño responsive, estilos oscuros, ventana modal, accesibilidad y despliegue en Vercel.
-- "js/filters.js" y "js/ui.js" (**[Xavier]**): Lógica de filtrado combinado, buscador en tiempo real, ordenación y pintado dinámico de tarjetas y modal.
-- "js/data.js", "js/dates.js", `js/geo.js` y carpeta "img/" (**[Toni]**): Base de datos de las 16 salas reales de Valencia, precios/avisos en fechas especiales (Halloween, Nochevieja, Fallas) y cálculo de distancia con la API de geolocalización.
+- "js/filters.js" y "js/ui.js", "js/dates.js" (**[Xavier]**): Lógica de filtrado combinado, precios/avisos en fechas especiales (Halloween, Nochevieja, Fallas), buscador en tiempo real, ordenación y pintado dinámico de tarjetas y modal.
+- "js/data.js", `js/geo.js` y carpeta "img/" (**[Toni]**): Base de datos de las 16 salas reales de Valencia y cálculo de distancia con la API de geolocalización.
+
 ---
 
 ## 2. Guía de estilo
@@ -66,8 +67,10 @@ Se ha elegido un tema oscuro pensado para el ocio nocturno:
 ---
 
 ## 6. Declaración de uso de herramientas de apoyo (IA)
-  Para el uso de la IA lo que hemos hecho ha sido ayudarnos en ella para implementar posibles mejoras en nuestra web, posibles ya que si alguna no nos gustaba no la hemos implementado, además todo lo implementado antes lo hemos entendido para saber lo que poniamos.
 
-  **Partes donde mas nos hemos apoyado**:
-  - En el centro de datos que hemos hecho de todas las discotecas lo que hicimos fue hacernos un documento con los datos de todas las discotecas, era un documento de google y se lo pasamos a la ia para que nos pueda juntar esos datos e implementarlos en un json o js.
-  - En la parte de los estilos es donde menos estamos especializados, pero tampoco queriamos hacer algo tan complejo de lo que no entendiesemos, asi que con ayuda de la IA, fuimos implementando poco a poco los estilos que conocemos para hacer una interfaz simple pero accesible y visual
+Para el uso de la IA lo que hemos hecho ha sido ayudarnos en ella para implementar posibles mejoras en nuestra web, posibles ya que si alguna no nos gustaba no la hemos implementado, además todo lo implementado antes lo hemos entendido para saber lo que poniamos.
+
+**Partes donde mas nos hemos apoyado**:
+
+- En el centro de datos que hemos hecho de todas las discotecas lo que hicimos fue hacernos un documento con los datos de todas las discotecas, era un documento de google y se lo pasamos a la ia para que nos pueda juntar esos datos e implementarlos en un json o js.
+- En la parte de los estilos es donde menos estamos especializados, pero tampoco queriamos hacer algo tan complejo de lo que no entendiesemos, asi que con ayuda de la IA, fuimos implementando poco a poco los estilos que conocemos para hacer una interfaz simple pero accesible y visual
